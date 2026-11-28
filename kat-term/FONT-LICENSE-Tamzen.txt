@@ -1,0 +1,26 @@
+Tamzen5x9r.ttf is part of the Tamzen bitmap font.
+
+    Tamzen font: https://github.com/sunaku/tamzen-font
+    Tamsyn font (upstream): http://www.fial.com/~scott/tamsyn-font/
+
+The Tamzen fonts are distributed under the same terms as the Tamsyn font. The
+license is a short free-font notice granting permission to use, copy, modify
+and distribute the font as you see fit, with no warranty. The two copyright
+notices are:
+
+    Copyright 2011 Suraj N. Kurapati <https://github.com/sunaku/tamzen-font>
+    Copyright 2010 Scott Fial <http://www.fial.com/~scott/tamsyn-font/>
+
+Summary of the grant (see the upstream repository for the exact, full text):
+
+    "<FONT> font is free.  You are hereby granted permission to use, copy,
+     modify, and distribute it as you see fit.
+
+     <FONT> font is provided 'as is' without any express or implied warranty.
+
+     In no event will the author be held liable for damages arising from the
+     use of this font."
+
+Redistribution of the .ttf in this repository is therefore permitted. For the
+authoritative license text please refer to the LICENSE file in the Tamzen
+repository linked above.

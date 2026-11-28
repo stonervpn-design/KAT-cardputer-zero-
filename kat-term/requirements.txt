@@ -1,0 +1,7 @@
+# Python dependencies for kat_term.py (the framebuffer terminal host).
+# On Debian/Raspberry Pi OS these are also available as apt packages:
+#   python3-numpy python3-pil python3-evdev  (pyte via pip)
+numpy
+pyte
+Pillow
+evdev

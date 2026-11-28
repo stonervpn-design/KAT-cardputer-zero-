@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=KAT
+Comment=Keyfob Analysis Toolkit - capture, decode and identify key fob signals (HackRF / RTL-SDR / Flipper)
+Exec=/usr/share/APPLaunch/bin/run-kat
+Icon=share/images/kat.png
+Terminal=false
+Categories=Utility;
+StartupNotify=false

@@ -1,0 +1,9 @@
+# Build output / local junk
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+
+# KAT source/binary are NOT vendored here — clone upstream and build (docs/BUILD.md)
+/KAT/
+target/

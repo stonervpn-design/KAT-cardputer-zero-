@@ -1,0 +1,22 @@
+#!/bin/bash
+# APPLaunch entry point for KAT on the CardputerZero. The LCD has no console
+# (fbcon=map:off), so we host KAT's ratatui TUI in kat_term.py -- a tiny
+# framebuffer terminal that draws straight to /dev/fb0 and feeds it the TCA8418
+# keyboard via evdev. APPLaunch runs this BLOCKING and hands us the fb + keyboard.
+set -uo pipefail
+
+if [ -e /dev/fb_lcd ]; then FB=/dev/fb_lcd
+elif [ -n "${APPLAUNCH_LINUX_FBDEV_DEVICE:-}" ]; then FB="$APPLAUNCH_LINUX_FBDEV_DEVICE"
+else FB=/dev/fb0; fi
+export KAT_FBDEV="$FB"
+[ -n "${APPLAUNCH_LINUX_KEYBOARD_DEVICE:-}" ] && export KAT_KBD="$APPLAUNCH_LINUX_KEYBOARD_DEVICE"
+
+LOG=/tmp/kat_launch.log
+echo "[run-kat] $(date +%T) FB=$FB kbd=${KAT_KBD:-default}" > "$LOG"
+
+# single instance; clean the lock on exit (do NOT exec, so the trap fires)
+LOCK=/tmp/kat_singleton.lock
+if ! mkdir "$LOCK" 2>/dev/null; then exit 0; fi
+trap 'rmdir "$LOCK" 2>/dev/null || true' EXIT INT TERM
+
+python3 /opt/kat-term/kat_term.py >>"$LOG" 2>&1
